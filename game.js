@@ -6,16 +6,21 @@ var userClickedPattern = [];
 
 var started = false;
 var level = 0;
+var gameOver = false;
 
 $(document).keypress(function() {
   if (!started) {
     $("#level-title").text("Level " + level);
     nextSequence();
     started = true;
+    gameOver = false;
   }
 });
 
 $(".btn").click(function() {
+  if (!started || gameOver) {
+    return;
+  }
 
   var userChosenColour = $(this).attr("id");
   userClickedPattern.push(userChosenColour);
@@ -75,5 +80,7 @@ function playSound(name) {
 function startOver() {
   level = 0;
   gamePattern = [];
+  userClickedPattern = [];
   started = false;
+  gameOver = true;
 }
